@@ -145,7 +145,7 @@ h1, h2, h3 { color: #333; text-transform: uppercase; margin: 0; }
 
 /* Contact */
 
-.contact { grid-template-columns: 1fr 1fr; gap: 90px; }
+.contact { grid-template-columns: 1fr 1fr; gap: 90px; padding: 0; align-items: center; }
 
 .map { position: relative; height: 300px; }
 
@@ -162,52 +162,9 @@ h1, h2, h3 { color: #333; text-transform: uppercase; margin: 0; }
 }
 .map-link:hover { color: #fff; }
 
-.address { margin-top: 40px; }
 .address p { margin: 0 0 22px; }
 .address a[href^="mailto"] { font-weight: bold; }
 .address a[href^="tel"] { color: inherit; }
-
-.contact-form { padding-top: 30px; }
-
-.contact-form label { display: block; margin-bottom: 6px; color: #777; }
-
-.contact-form label span { color: #e22; }
-
-.contact-form input, .contact-form textarea {
-  display: block;
-  width: 100%;
-  margin-bottom: 20px;
-  padding: 6px 8px;
-  border: 0;
-  border-radius: 4px;
-  background: #e2e2e2;
-  font: inherit;
-  color: #333;
-}
-
-.contact-form input { height: 28px; }
-.contact-form textarea { height: 200px; resize: vertical; margin-bottom: 40px; }
-
-.contact-form button {
-  padding: 2px 10px;
-  border: 0;
-  border-radius: 4px;
-  background: #bbb;
-  color: #fff;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: bold;
-  cursor: pointer;
-}
-.contact-form button:hover { background: #999; }
-.contact-form button:disabled { opacity: 0.6; cursor: default; }
-
-.contact-form .hp { position: absolute; left: -9999px; }
-
-.cf-turnstile { margin-bottom: 16px; }
-
-.form-status { margin: 16px 0 0; color: #333; }
-.form-status.error { color: #c00; }
 
 /* Footer */
 

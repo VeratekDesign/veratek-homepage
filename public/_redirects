@@ -4,3 +4,6 @@
 /index.html       /            301
 /about-us.html    /about-us    301
 /contact-us.html  /contact-us  301
+
+# Browsers ask for /favicon.ico by default; the icon lives in images/
+/favicon.ico      /images/favicon.png  301

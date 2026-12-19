@@ -23,35 +23,16 @@
   </header>
 
   <main class="container page">
+    <h2>Contact Us</h2>
     <div class="two-col contact">
-      <section>
-        <h2>Contact Us</h2>
-        <div class="map">
-          <iframe src="https://maps.google.com/maps?q=2434+Auto+Park+Way,+%23201,+Escondido,+CA+92029&amp;z=14&amp;output=embed" title="Map of Veratek Design" loading="lazy"></iframe>
-          <a class="map-link" href="https://maps.google.com/maps?q=2434+Auto+Park+Way,+%23201,+Escondido,+CA+92029&amp;z=14" target="_blank" rel="noopener">View Larger Map</a>
-        </div>
-        <div class="address">
-          <p>Veratek Design<br>2434 Auto Park Way, #201<br>Escondido, CA 92029</p>
-          <p>Phone: <a href="tel:+17605800663">(760) 580-0663</a><br>E-mail: <a href="mailto:info@veratekdesign.com">info@veratekdesign.com</a></p>
-        </div>
-      </section>
-
-      <!-- Sent to /api/contact (src/worker.js), which checks Turnstile and emails info@. -->
-      <form class="contact-form" id="contact-form" action="/api/contact" method="post">
-        <label for="name">Name: <span>*</span></label>
-        <input id="name" name="name" required>
-        <label for="email">Email: <span>*</span></label>
-        <input id="email" name="email" type="email" required>
-        <label for="subject">Subject: <span>*</span></label>
-        <input id="subject" name="subject" required>
-        <label for="message">Message: <span>*</span></label>
-        <textarea id="message" name="message" required></textarea>
-        <!-- Honeypot: hidden from people, bots fill it in. -->
-        <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div class="cf-turnstile" data-sitekey="0x4AAAAAAFxE6Azi4ABN-UPD" data-appearance="interaction-only"></div>
-        <button type="submit">Submit</button>
-        <p class="form-status" id="form-status" role="status"></p>
-      </form>
+      <div class="map">
+        <iframe src="https://maps.google.com/maps?q=2434+Auto+Park+Way,+%23201,+Escondido,+CA+92029&amp;z=14&amp;output=embed" title="Map of Veratek Design" loading="lazy"></iframe>
+        <a class="map-link" href="https://maps.google.com/maps?q=2434+Auto+Park+Way,+%23201,+Escondido,+CA+92029&amp;z=14" target="_blank" rel="noopener">View Larger Map</a>
+      </div>
+      <div class="address">
+        <p>Veratek Design<br>2434 Auto Park Way, #201<br>Escondido, CA 92029</p>
+        <p>Phone: <a href="tel:+17605800663">(760) 580-0663</a><br>E-mail: <a href="mailto:info@veratekdesign.com">info@veratekdesign.com</a></p>
+      </div>
     </div>
   </main>
 
@@ -74,30 +55,5 @@
       </div>
     </div>
   </footer>
-
-  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-  <script>
-    document.getElementById("contact-form").addEventListener("submit", async function (e) {
-      e.preventDefault();
-      var form = this;
-      var status = document.getElementById("form-status");
-      var button = form.querySelector("button");
-      button.disabled = true;
-      status.className = "form-status";
-      status.textContent = "Sending…";
-      var data = await fetch(form.action, { method: "POST", body: new FormData(form) })
-        .then(function (res) { return res.json(); })
-        .catch(function () { return {}; });
-      if (data.ok) {
-        form.reset();
-        status.textContent = "Thank you for contacting us! If needed, you will hear back within 48-72 hours.";
-      } else {
-        status.className = "form-status error";
-        status.textContent = data.error || "Sorry, your message could not be sent. Please email us directly.";
-        button.disabled = false;
-      }
-      if (window.turnstile) turnstile.reset();
-    });
-  </script>
 </body>
 </html>

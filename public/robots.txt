@@ -1,4 +1,4 @@
 User-agent: *
-Disallow: /api/
+Disallow:
 
 Sitemap: https://veratekdesign.com/sitemap.xml
